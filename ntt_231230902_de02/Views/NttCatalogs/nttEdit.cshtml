@@ -1,0 +1,54 @@
+﻿@model ntt_231230902_de02.Models.NttCatalog
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>NttCatalog</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="nttEdit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="NttId" />
+            <div class="form-group">
+                <label asp-for="NttCateName" class="control-label"></label>
+                <input asp-for="NttCateName" class="form-control" />
+                <span asp-validation-for="NttCateName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NttCatePrice" class="control-label"></label>
+                <input asp-for="NttCatePrice" class="form-control" />
+                <span asp-validation-for="NttCatePrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NttCateQty" class="control-label"></label>
+                <input asp-for="NttCateQty" class="form-control" />
+                <span asp-validation-for="NttCateQty" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NttPicture" class="control-label"></label>
+                <input asp-for="NttPicture" class="form-control" />
+                <span asp-validation-for="NttPicture" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NttCateActive" class="control-label"></label>
+                <input asp-for="NttCateActive" class="form-control" />
+                <span asp-validation-for="NttCateActive" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="nttIndex">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
